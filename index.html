@@ -912,7 +912,8 @@
     @media print {
       @page {
         size: A4 portrait;
-        margin: 10mm 12mm;
+        /* 위/아래 12mm, 좌우 12mm: 인쇄 가능 영역 높이 = 297 - 24 = 273mm */
+        margin: 12mm 12mm 12mm;
       }
 
       html,
@@ -940,14 +941,21 @@
       .sheet {
         max-width: none;
         width: 100%;
-        height: 274mm;
-        padding: 8mm 4mm 4mm;
+        /* A4(297mm)에서 위/아래 여백(24mm)을 뺀 인쇄 가능 높이는 273mm.
+           브라우저 기본 여백·프린터 드라이버 차이(약 0.5in=12.7mm, 최대 18mm까지)로
+           인쇄 가능 높이가 줄어도 절대 다음 장으로 넘치지 않도록
+           시트 높이를 248mm로 제한 → 하단에 최소 25mm(종이 끝까지 약 37mm)의 안전 여유 확보. */
+        height: 248mm;
+        max-height: 248mm;
+        padding: 6mm 4mm 3mm;
         border-radius: 0;
         box-shadow: none;
         display: flex;
         flex-direction: column;
         page-break-after: always;
         break-after: page;
+        page-break-inside: avoid;
+        break-inside: avoid;
         overflow: hidden;
       }
 
@@ -1036,6 +1044,20 @@
         margin-top: 8px;
         padding-top: 6px;
         flex-shrink: 0;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        page-break-before: avoid;
+        break-before: avoid;
+      }
+
+      /* 인쇄 시에는 화면 전용 안내 문구(Enter 키 안내)를 숨기고,
+         학년/단원 표시만 오른쪽에 남깁니다. */
+      #sheetHint {
+        display: none !important;
+      }
+
+      #problemSheet .sheet-footer {
+        justify-content: flex-end;
       }
 
       .ans-box {
